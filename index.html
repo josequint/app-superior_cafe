@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3E5641">
+  <meta name="description" content="Planifica una mañana de trabajo en Grano & Mesa.">
+  <title>Arma tu mañana de trabajo | Grano &amp; Mesa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Grano & Mesa, inicio">Grano <span>&amp;</span> Mesa</a>
+    <span class="header-note">Café de especialidad · Miraflores</span>
+  </header>
+
+  <main id="inicio">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Tu espacio para enfocarte</p>
+      <h1 id="page-title">Arma tu mañana<br>de trabajo</h1>
+      <p class="intro-copy">Una mesa lista, buen café y algo rico para acompañar tus ideas.</p>
+      <div class="morning-note"><span class="note-icon" aria-hidden="true">☼</span><span><strong>De 9 a 12</strong><br>Mesa con enchufe y recarga de café filtrado</span></div>
+    </section>
+
+    <section class="planner" aria-label="Planifica tu visita">
+      <div class="planner-heading"><div><p class="eyebrow">Tu plan, a tu ritmo</p><h2>Prepara tu visita</h2></div><span class="step-mark">01 <span>/ 03</span></span></div>
+
+      <div class="visit-options">
+        <fieldset class="field-group">
+          <legend><span class="field-number">1</span> ¿Qué día vienes?</legend>
+          <div class="day-options" role="group" aria-label="Día de visita">
+            <button class="day-button selected" type="button" data-day="Lunes" aria-pressed="true">Lun</button>
+            <button class="day-button" type="button" data-day="Martes" aria-pressed="false">Mar</button>
+            <button class="day-button" type="button" data-day="Miércoles" aria-pressed="false">Mié</button>
+            <button class="day-button" type="button" data-day="Jueves" aria-pressed="false">Jue</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group people-group">
+          <legend><span class="field-number">2</span> ¿Cuántas personas?</legend>
+          <div class="people-options" role="group" aria-label="Cantidad de personas">
+            <button class="people-button selected" type="button" data-people="1" aria-pressed="true">1</button>
+            <button class="people-button" type="button" data-people="2" aria-pressed="false">2</button>
+            <button class="people-button" type="button" data-people="3" aria-pressed="false">3</button>
+            <button class="people-button" type="button" data-people="4" aria-pressed="false">4</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="menu-heading"><div><span class="field-number">3</span><div><h3>Algo para acompañar</h3><p>Elige lo que te provoque</p></div></div><span class="menu-hint">Cantidades a tu gusto</span></div>
+
+      <div class="menu-list" aria-label="Carta">
+        <div class="menu-item"><div class="item-icon" aria-hidden="true">◌</div><div class="item-info"><h4>Café filtrado</h4><p>Suave, para empezar con calma</p></div><span class="item-price">S/ 12</span><div class="quantity" aria-label="Cantidad de Café filtrado"><button type="button" class="quantity-button" data-item="filtrado" data-change="-1" aria-label="Quitar café filtrado">−</button><output id="qty-filtrado" aria-live="polite">0</output><button type="button" class="quantity-button" data-item="filtrado" data-change="1" aria-label="Agregar café filtrado">+</button></div></div>
+        <div class="menu-item"><div class="item-icon" aria-hidden="true">⌁</div><div class="item-info"><h4>Espresso o bebida con leche</h4><p>Tu clásico, corto o cremoso</p></div><span class="item-price">S/ 11</span><div class="quantity" aria-label="Cantidad de espresso o bebida con leche"><button type="button" class="quantity-button" data-item="bebida" data-change="-1" aria-label="Quitar bebida">−</button><output id="qty-bebida" aria-live="polite">0</output><button type="button" class="quantity-button" data-item="bebida" data-change="1" aria-label="Agregar bebida">+</button></div></div>
+        <div class="menu-item"><div class="item-icon" aria-hidden="true">⌑</div><div class="item-info"><h4>Snack salado</h4><p>Un bocado rico para hacer una pausa</p></div><span class="item-price">S/ 9</span><div class="quantity" aria-label="Cantidad de snack salado"><button type="button" class="quantity-button" data-item="salado" data-change="-1" aria-label="Quitar snack salado">−</button><output id="qty-salado" aria-live="polite">0</output><button type="button" class="quantity-button" data-item="salado" data-change="1" aria-label="Agregar snack salado">+</button></div></div>
+        <div class="menu-item"><div class="item-icon" aria-hidden="true">✳</div><div class="item-info"><h4>Postre</h4><p>Un dulce momento entre pendientes</p></div><span class="item-price">S/ 10</span><div class="quantity" aria-label="Cantidad de postre"><button type="button" class="quantity-button" data-item="postre" data-change="-1" aria-label="Quitar postre">−</button><output id="qty-postre" aria-live="polite">0</output><button type="button" class="quantity-button" data-item="postre" data-change="1" aria-label="Agregar postre">+</button></div></div>
+        <div class="menu-item"><div class="item-icon combo-icon" aria-hidden="true">✦</div><div class="item-info"><h4>Combo café + snack</h4><p>Un filtrado o espresso con algo salado</p></div><span class="item-price">S/ 18</span><div class="quantity" aria-label="Cantidad de combo café más snack"><button type="button" class="quantity-button" data-item="combo" data-change="-1" aria-label="Quitar combo">−</button><output id="qty-combo" aria-live="polite">0</output><button type="button" class="quantity-button" data-item="combo" data-change="1" aria-label="Agregar combo">+</button></div></div>
+      </div>
+
+      <div class="order-bottom"><p class="estimate-note">Estimado de tu pedido<span>El total puede variar según tu elección.</span></p><p class="total" id="total" aria-live="polite">S/ 0</p></div>
+      <a class="reserve-button" id="reserve-button" href="https://wa.me/51999999999" target="_blank" rel="noopener noreferrer"><span>Reservar por WhatsApp</span><span class="arrow" aria-hidden="true">↗</span></a>
+      <p class="privacy-note">Sin pagos ni datos personales. Coordinamos contigo por WhatsApp.</p>
+    </section>
+  </main>
+  <footer><span>Grano <span class="footer-amp">&amp;</span> Mesa</span><span>Un buen café hace espacio para buenas ideas.</span></footer>
+</body>
+</html>
